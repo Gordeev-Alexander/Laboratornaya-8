@@ -1,0 +1,22 @@
+plugins {
+    id 'base'
+}
+
+def python = 'python'
+def pip = 'pip'
+def pyinstaller = 'pyinstaller'
+
+task installDeps(type: Exec) {
+    commandLine pip, 'install', '-r', 'requirements.txt'
+}
+
+task buildExe(type: Exec, dependsOn: installDeps) {
+    commandLine pyinstaller, '--onefile', '--console', 'fibonacci_excel.py'
+}
+
+task cleanExe(type: Delete) {
+    delete 'dist', 'build', 'fibonacci_excel.spec', '__pycache__', 'fibonacci_times.xlsx'
+}
+
+build.dependsOn buildExe
+clean.dependsOn cleanExe
